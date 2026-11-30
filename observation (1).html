@@ -1,0 +1,174 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Observation de poche</title>
+<style>
+/* Une colonne : recherche fixe, rubriques repliables dans l'ordre de l'observation */
+:root{--bg:#f3f6f7;--card:#fff;--fg:#14262e;--mute:#536870;--line:#d3dee1;--acc:#0b6e75;--soft:#e0f0f0;
+--body:system-ui,-apple-system,"Segoe UI",sans-serif;--head:"Avenir Next Condensed","Roboto Condensed",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171b;--card:#172329;--fg:#e4eef0;--mute:#98afb6;--line:#2b3d44;--acc:#5cc4c8;--soft:#15363a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e171b;--card:#172329;--fg:#e4eef0;--mute:#98afb6;--line:#2b3d44;--acc:#5cc4c8;--soft:#15363a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--body);margin:0}
+main{max-width:40rem;margin:auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1{font:700 1.6rem/1.2 var(--head);margin:0 0 4px}
+p{margin:0}.sub{color:var(--mute);font-size:.9rem}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:10px;z-index:5;display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1 1 12rem;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+button{font:600 .9rem var(--body);padding:10px 12px;border:1px solid var(--acc);border-radius:8px;background:transparent;color:var(--acc);cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+summary{cursor:pointer;padding:12px;font:700 1.1rem var(--head);display:flex;gap:10px}
+summary b{color:var(--acc);min-width:1.4em}
+.in{padding:0 12px 12px}
+h3{font-size:.85rem;color:var(--acc);margin:10px 0 2px}
+ul{margin:0;padding-left:1.2rem}
+.tip{background:var(--soft);padding:8px 10px;border-radius:6px;margin-top:10px;font-size:.9rem}
+.copy{margin-top:10px}
+textarea{width:100%;min-height:9rem;margin-top:8px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.s0{--c:#b4232f}.s1{--c:#1d62b5}.s2{--c:#8a5200}.s3{--c:#6b3fb0}.s4{--c:#0b7350}.s5{--c:#536370}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s0{--c:#ff8a91}:root:not([data-theme="light"]) .s1{--c:#82b7ff}:root:not([data-theme="light"]) .s2{--c:#f0b35a}:root:not([data-theme="light"]) .s3{--c:#c4a1ff}:root:not([data-theme="light"]) .s4{--c:#62d3a6}:root:not([data-theme="light"]) .s5{--c:#b3c2cc}}
+:root[data-theme="dark"] .s0{--c:#ff8a91}:root[data-theme="dark"] .s1{--c:#82b7ff}:root[data-theme="dark"] .s2{--c:#f0b35a}:root[data-theme="dark"] .s3{--c:#c4a1ff}:root[data-theme="dark"] .s4{--c:#62d3a6}:root[data-theme="dark"] .s5{--c:#b3c2cc}
+.sys{border:2px solid var(--c);border-radius:8px;padding:0 10px 10px;margin-top:10px;scroll-margin-top:80px}
+.sys h3{color:var(--c);font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips button{border:2px solid var(--c);color:var(--c);padding:6px 10px}
+label{display:flex;gap:10px;padding:5px 0;align-items:flex-start}
+input[type=checkbox]{flex:none;width:1.2rem;height:1.2rem;margin:2px 0 0;padding:0;accent-color:var(--acc)}
+label:has(:checked){color:var(--mute);text-decoration:line-through}
+.big{font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+td{border-top:1px solid var(--line);padding:5px 6px 5px 0;vertical-align:top}
+td:first-child{width:36%;font-weight:600}
+.src{font-size:.8rem;color:var(--mute);margin-top:4px}
+.src a{color:var(--acc)}
+.ph{margin:10px 0 0;background:var(--bg)}
+.ph summary{font-size:.95rem;padding:8px 10px;color:var(--acc)}
+.ph div{padding:0 10px 10px}
+.ph p{white-space:pre-line}
+button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{min-height:44px}
+label{min-height:44px;align-items:center}
+input[type=checkbox]{width:1.4rem;height:1.4rem;margin:0}
+summary{min-height:48px;align-items:center}
+#list>details{scroll-margin-top:calc(70px + env(safe-area-inset-top,0px))}
+.src a{display:inline-block;padding-block:8px}
+main{padding-bottom:96px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav button{max-width:12rem;width:100%;justify-self:center;padding:6px 2px;min-width:0}
+nav button[aria-pressed=true]{background:var(--soft)}
+</style>
+<main>
+<h1>Observation de poche</h1>
+<p class="sub">Aide-mémoire adulte pour la visite. Prototype à faire valider par un senior. N'y saisissez aucune donnée patient.</p>
+<div class="bar">
+<input id="q" type="search" placeholder="Chercher : tabac, Na, Glasgow…" aria-label="Chercher">
+</div>
+<div class="chips" style="margin-bottom:10px"><button id="reset">Décocher tout</button><span id="count" class="sub" role="status"></span></div>
+<div id="list"></div>
+<p id="none" class="sub" hidden>Aucune rubrique ne correspond. Essayez un mot plus court.</p>
+<details id="tpl"><summary><b>+</b>Trame vierge à copier</summary><div class="in"><button class="copy" id="cp">Copier la trame</button> <span id="st" class="sub" role="status"></span><textarea id="txt" readonly aria-label="Trame"></textarea></div></details>
+<p class="sub">Source du plan de l'observation : L'observation médicale, Mouthon et Hanslik, CNEMI, 2013 (UNF3S), adapté.</p>
+</main>
+<nav aria-label="Outils"><button id="night" aria-pressed="false">Nuit</button><button id="size" aria-pressed="false">Texte +</button><button id="all">Tout ouvrir</button><button id="top_">Haut</button></nav>
+<script>
+const S=[
+["Identité et motif",{"Identité":["Date, heure, rédacteur","Nom, âge, sexe, origine, adresse","Profession, couverture médicale","Mode d'admission, adressé par, médecin traitant"],"Motif d'hospitalisation":["Symptôme(s) et durée"]},"Le motif est une plainte, jamais un diagnostic."],
+["Antécédents",{"Personnels":["Médicaux : diabète, HTA, asthme, tuberculose…","Chirurgicaux, traumatismes, transfusions","Allergies : produit et réaction","Gynéco-obstétricaux : DDR, gestité, parité, contraception"],"Familiaux":["1er degré, consanguinité"],"Traitements":["Ordonnances, automédication, observance, vaccins"]}],
+["Mode de vie",{"À demander":["Tabac (paquets-années), alcool, toxiques","Logement, situation familiale","Voyages, animaux, alimentation"]}],
+["Histoire de la maladie",{"Caractériser":["Début : date, circonstances, installation","Siège et irradiations","Type, intensité, retentissement","Rythme, durée, évolution","Facteurs aggravants et calmants","Signes associés et signes négatifs","Soins déjà reçus"]}],
+["Examen général",{"Constantes":["TA, FC, FR, T°, SpO₂","Poids, taille, IMC, diurèse"],"Inspection":["Conscience, état général, autonomie","Pâleur, ictère, cyanose, marbrures","Œdèmes, hydratation"]}],
+["Examen par appareil",{"Cardiovasculaire":["Bruits du cœur, souffle, pouls, signes d'insuffisance cardiaque, mollets"],"Pleuro-pulmonaire":["Signes de lutte, ampliation, percussion, murmure vésiculaire, râles"],"Abdominal":["Douleur, défense, hépatomégalie, splénomégalie, orifices herniaires"],"Neurologique":["Glasgow, déficit, réflexes, paires crâniennes, syndrome méningé"],"Uro-néphrologique":["Contact lombaire, globe vésical, bandelette urinaire"],"Autres":["Locomoteur, peau et phanères, aires ganglionnaires, thyroïde, ORL, yeux, seins, examen pelvien"]},"Ne notez que ce que vous avez réellement examiné."],
+["Synthèse",{"Phrase type":["Patient(e) de … ans, aux antécédents de …, admis(e) pour … évoluant depuis …, chez qui l'examen trouve …"],"Hypothèses":["Par ordre de vraisemblance, arguments pour et contre"]}],
+["Examens et conduite à tenir",{"Examens complémentaires":["Biologie, imagerie : justifier chaque demande"],"Conduite à tenir":["Problèmes par priorité","Traitement, surveillance, suivi","Contexte psychosocial et santé publique"]}]];
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const norm=s=>s.toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[̀-ͯ]/g,"");
+let trame="OBSERVATION MÉDICALE\n";
+const tally=()=>{const n=document.querySelectorAll("#list :checked").length;count.textContent=n?n+" point(s) coché(s)":""};
+const copy=(text,btn)=>{const old=btn.textContent,fail=()=>{txt.value=text;tpl.open=true;txt.select();st.textContent="Texte sélectionné : copiez-le manuellement."};
+const ok=()=>{btn.textContent="Copié";setTimeout(()=>btn.textContent=old,1500)};
+navigator.clipboard?navigator.clipboard.writeText(text).then(ok,fail):fail()};
+const items=S.map(([t,g,tip],i)=>{const d=el("details"),s=el("summary"),b=el("div","","in");s.append(el("b",i+1),el("span",t));
+trame+="\n"+(i+1)+". "+t.toUpperCase()+"\n";
+const organ=t==="Examen par appareil";let chips;if(organ){chips=el("div","","chips");b.append(chips,el("p","Pour chaque appareil, selon le cas : inspection, palpation, percussion, auscultation.","sub"))}
+Object.entries(g).forEach(([h,l],k)=>{const w=el("div","",organ?"sys s"+k:"");w.append(el("h3",h));
+l.forEach(x=>{const lab=el("label"),c=el("input");c.type="checkbox";c.id="c"+i+"-"+k+"-"+lab.childElementCount+"-"+l.indexOf(x);c.onchange=tally;lab.append(c,el("span",x));w.append(lab)});
+if(organ){const j=el("button",h,"s"+k);j.onclick=()=>w.scrollIntoView({block:"start"});chips.append(j);
+const c=el("button","Copier la rubrique","copy");c.onclick=()=>copy(h+" : \n",c);w.append(c)}
+b.append(w);trame+=h+" :\n"});
+if(tip)b.append(el("p",tip,"tip"));d.append(s,b);list.append(d);return d});
+const P={
+0:`Il s'agit de M./Mme …, âgé(e) de … ans, originaire de … et résidant à …, de profession …, bénéficiant de la couverture …, adressé(e) par … le …
+Admis(e) pour … évoluant depuis …`,
+1:`Antécédents personnels médicaux : suivi(e) depuis … pour …, sous …
+Antécédents chirurgicaux : opéré(e) en … pour …, suites : …
+Allergies : [aucune connue / allergie à …, à type de …]
+Antécédents gynéco-obstétricaux : DDR le …, G… P…, contraception : …
+Antécédents familiaux : … chez … ; consanguinité : [oui, degré … / non]
+Traitement habituel : …, observance : …`,
+2:`Tabagisme : [non / actif / sevré depuis …], à … paquets-années.
+Consommation d'alcool ou d'autres toxiques : …
+Vit à …, en [milieu urbain / rural], avec …
+Voyages récents : … ; contact avec des animaux : …`,
+3:`L'histoire de la maladie remonte à …, par l'installation [brutale / progressive] de …, siégeant au niveau de …, irradiant vers …, à type de …, d'intensité …
+L'évolution a été marquée par …
+Les symptômes sont aggravés par … et soulagés par …
+Ils s'accompagnent de … ; on note l'absence de …
+Le patient a consulté … et a reçu …, avec [amélioration / absence d'amélioration / aggravation].
+Le tout évoluant dans un contexte de [fièvre / altération de l'état général / …].`,
+4:`À l'examen général, le patient est [conscient / …], [orienté / désorienté], en … état général.
+TA : … mmHg ; FC : … /min ; FR : … /min ; T° : … °C ; SpO₂ : … % sous …
+Poids : … kg ; taille : … m ; IMC : … kg/m² ; diurèse : …
+Conjonctives : … ; ictère : … ; cyanose : … ; œdèmes : … ; état d'hydratation : …`,
+6:`Au total, il s'agit de M./Mme …, âgé(e) de … ans, aux antécédents de …, admis(e) pour … évoluant depuis …, chez qui l'examen trouve …
+Devant ce tableau, on évoque en premier lieu …, devant …
+Les diagnostics différentiels sont : … (arguments pour : … ; contre : …).`,
+7:`Un bilan est demandé comprenant : …, à la recherche de …
+La conduite à tenir comporte : …
+La surveillance portera sur … à une fréquence de …
+Réévaluation prévue le …`};
+const O=[
+`À l'examen cardiovasculaire : choc de pointe … ; bruits du cœur … ; souffle : [absent / présent : temps …, siège …, irradiation …] ; pouls périphériques … ; signes d'insuffisance cardiaque : … ; mollets : …`,
+`À l'examen pleuro-pulmonaire : signes de lutte … ; ampliation thoracique … ; vibrations vocales … ; percussion … ; murmure vésiculaire … ; bruits surajoutés : … au niveau de …`,
+`À l'examen abdominal : abdomen … à l'inspection ; à la palpation … ; douleur : … ; défense ou contracture : … ; foie : … ; rate : … ; percussion : … ; bruits hydro-aériques : … ; orifices herniaires : …`,
+`À l'examen neurologique : score de Glasgow à …/15 ; signes méningés : … ; force musculaire : … ; tonus : … ; réflexes ostéotendineux : … ; sensibilité : … ; paires crâniennes : …`,
+`À l'examen uro-néphrologique : fosses lombaires … ; contact lombaire : … ; globe vésical : … ; bandelette urinaire : …`,
+`Appareil locomoteur : … ; peau et phanères : … ; aires ganglionnaires : … ; thyroïde : … ; ORL et yeux : … ; seins et examen pelvien : [résultats / non faits]`];
+const phrases=text=>{const d=el("details","","ph"),w=el("div"),b=el("button","Copier la phrase","copy");b.onclick=()=>copy(text,b);
+w.append(el("p",text),b);d.append(el("summary","Phrases types"),w);return d};
+Object.entries(P).forEach(([i,x])=>items[i].querySelector(".in").append(phrases(x)));
+items[5].querySelectorAll(".sys").forEach((w,k)=>w.append(phrases(O[k])));
+const R=[
+["Perles de visite",[["Motif","Un symptôme, pas un diagnostic"],["Allergie vraie","La signaler sur la couverture du dossier et la pancarte"],["Marche","Vérifier comment le patient se mobilise"],["Sujet âgé","Tester les fonctions supérieures : la conversation peut faire illusion"],["Sens","Vérifier qu'il voit et entend"],["Déglutition","En contexte neurologique, la vérifier avant les repas"],["Traitements","Demander aussi les médicaments sans ordonnance"]],"UNF3S"],
+["Constantes au repos",[["Pouls","60–80 /min"],["Fréquence resp.","16–20 /min"],["TA","< 140/90 mmHg"],["Température","36,5–37,5 °C"],["Diurèse","1000–1500 mL/24 h"]],"NICE","D'autres références donnent des intervalles plus larges. Suivez celui de votre service."],
+["Ionogramme et rein",[["Na","135–145 mmol/L"],["K","3,5–4,5 mmol/L"],["Cl","95–105 mmol/L"],["HCO₃⁻","23–27 mmol/L"],["Ca total","2,20–2,60 mmol/L (88–104 mg/L)"],["Urée","2,5–7,5 mmol/L (0,15–0,45 g/L)"],["Créatinine H","60–115 µmol/L (7–13 mg/L)"],["Créatinine F","45–105 µmol/L (5–12 mg/L)"],["Glycémie","3,9–5,5 mmol/L (0,70–1,00 g/L)"],["CRP","< 5 mg/L"],["Protides","65–80 g/L"]],"CNG"],
+["Hémogramme et hémostase",[["Hb H","13–17 g/dL"],["Hb F","12–16 g/dL"],["VGM","80–100 fL"],["Leucocytes","4–10 G/L"],["Neutrophiles","2–7,5 G/L"],["Lymphocytes","1–4 G/L"],["Plaquettes","150–450 G/L"],["TP","70–130 %"],["TCA (ratio)","0,80–1,20"],["Fibrinogène","2–4 g/L"]],"CNG"],
+["Gaz du sang artériel",[["pH","7,35–7,45"],["PaCO₂","35–45 mmHg"],["PaO₂","80–100 mmHg"],["SaO₂","94–100 %"],["HCO₃⁻","23–27 mmol/L"]],"CNG"],
+["Score de Glasgow (3–15)",[["Yeux","4 spontanée · 3 à la voix · 2 à la douleur · 1 aucune"],["Verbale","5 orientée · 4 désorientée · 3 mots inappropriés · 2 incompréhensible · 1 aucune"],["Motrice","6 obéit · 5 orientée à la douleur · 4 retrait · 3 flexion anormale · 2 extension anormale · 1 aucune"]],"MSD","Un total < 8 définit généralement le coma."]];
+const U={UNF3S:["Cours UNF3S, 2013","https://archives.uness.fr/sites/campus-unf3s-2014/semiologie/enseignement/esemio1/site/html/cours.pdf"],
+NICE:["Université Côte d'Azur, Les paramètres vitaux","https://medecine.univ-cotedazur.fr/medias/fichier/2-les-parametres-vitaux_1718092013285-pdf"],
+CNG:["CNG, Constantes biologiques adultes, 2009","https://www.cng.sante.fr/sites/default/files/media/2023-04/Constantes_biologiques_adultes_2009.pdf"],
+MSD:["Manuel MSD, échelle de Glasgow","https://www.merckmanuals.com/fr-ca/professional/multimedia/table/échelle-de-coma-de-glasgow-glasgow-coma-scale"]};
+const rd=el("details"),rs=el("summary"),rb=el("div","","in");rs.append(el("b","★"),el("span","Perles et valeurs de référence"));
+rb.append(el("p","Adulte seulement. Les normes de votre laboratoire priment.","tip"));
+R.forEach(([h,rows,src,note])=>{const t=el("table");rows.forEach(r=>{const tr=el("tr");r.forEach(x=>tr.append(el("td",x)));t.append(tr)});
+const a=el("a",U[src][0]);a.href=U[src][1];a.target="_blank";a.rel="noopener";const f=el("p","Source : ","src");f.append(a);
+rb.append(el("h3",h),t);if(note)rb.append(el("p",note,"src"));rb.append(f)});
+rd.append(rs,rb);list.append(rd);items.push(rd);
+if(items[0])items[0].open=true;
+q.oninput=()=>{const v=norm(q.value.trim());let n=0;items.forEach((d,i)=>{const m=!v||norm(d.textContent).includes(v);d.hidden=!m;if(m)n++;d.open=v?m:i===0});none.hidden=n>0};
+all.onclick=()=>{const o=items.some(d=>!d.open);items.forEach(d=>d.open=o);all.textContent=o?"Tout fermer":"Tout ouvrir"};
+txt.value=trame;
+cp.onclick=()=>copy(trame,cp);
+reset.onclick=()=>{document.querySelectorAll("#list :checked").forEach(c=>c.checked=false);tally()};
+size.onclick=()=>{const on=document.body.classList.toggle("big");size.setAttribute("aria-pressed",on);list.style.zoom=on?1.15:1};
+const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":mq.matches;
+const paint=()=>{const d=isDark();night.textContent=d?"Jour":"Nuit";night.setAttribute("aria-pressed",d)};
+try{const v=localStorage.getItem("theme");if(v==="dark"||v==="light")root.dataset.theme=v}catch(e){}
+night.onclick=()=>{const v=isDark()?"light":"dark";root.dataset.theme=v;try{localStorage.setItem("theme",v)}catch(e){}};
+new MutationObserver(paint).observe(root,{attributeFilter:["data-theme"]});mq.addEventListener("change",paint);paint();
+top_.onclick=()=>scrollTo({top:0});
+items.forEach(d=>d.querySelector("summary").addEventListener("click",()=>setTimeout(()=>{if(d.open)d.scrollIntoView({block:"start"})},0)));
+</script>
